@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskwell</title>
+<!-- Concept site for a fictional project management product. All names, numbers, customers and quotes are sample content. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,0..100&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F7C948;
+    --yellow-soft: #FFF3C2;
+    --sky: #FFEFAE;
+    --sky-2: #FFF7D6;
+    --blue: #E3A512;
+    --link: #8A5A00;
+    --soft: 0 22px 50px rgba(150, 105, 0, .14);
+    --blue-dark: #C98E0A;
+    --ink: #3B2F14;
+    --muted: #75663C;
+    --line: #F0E3B5;
+    --coral: #F4A58A;
+    --mint: #B5D3A8;
+    --lilac: #E9D8A6;
+    --bg: #FFFBEA;
+    --white: #FFFFFF;
+    --head: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r: 32px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.05rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 600; margin: 0; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; font-variation-settings: "SOFT" 100; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  h1:focus { outline: none; }
+  .wrap { max-width: 1180px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 5.5rem; }
+  .pill { display: inline-block; font: 700 .78rem var(--body); letter-spacing: .06em; text-transform: uppercase; padding: .45rem .9rem; border-radius: 999px; background: var(--yellow); color: var(--ink); }
+  h2.big { font-size: clamp(2.2rem, 4.8vw, 3.6rem); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: 700 .98rem var(--body); text-decoration: none; padding: 1rem 1.7rem; background: var(--ink); color: var(--white); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(150, 105, 0, .22); }
+  .btn.yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .btn.blue { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .btn.ghost { background: rgba(255,255,255,.6); color: var(--ink); border-color: #E7D28A; }
+  .btn.white { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .btn.sm { padding: .65rem 1.2rem; font-size: .9rem; }
+  .link { font-weight: 700; color: var(--link); text-decoration: none; display: inline-flex; gap: .4rem; }
+  .link::after { content: "\2192"; transition: transform .2s; } .link:hover::after { transform: translateX(4px); }
+
+  /* Header */
+  header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255, 253, 247, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { max-width: 1180px; margin-inline: auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); height: 74px; display: flex; align-items: center; gap: 1.6rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; font: 600 1.55rem var(--head); letter-spacing: -0.03em; text-decoration: none; }
+  .brand svg { width: 36px; height: 36px; flex: none; }
+  .links { display: flex; gap: 1.8rem; margin-left: 1.5rem; }
+  .links a { font: 600 .95rem var(--body); text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
+  .links a:hover, .links a.on { border-color: var(--yellow); }
+  .nav-r { margin-left: auto; display: flex; align-items: center; gap: .9rem; }
+  .nav-r .login { font-weight: 600; text-decoration: none; font-size: .95rem; }
+  .burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); cursor: pointer; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: var(--ink); position: relative; margin: auto; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; } .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFEBA0 0%, #FFF4C8 55%, var(--bg) 100%); }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero .blob.y { width: 560px; height: 560px; background: var(--yellow); opacity: .55; right: -160px; top: -160px; }
+  .hero .blob.c { width: 260px; height: 260px; background: #FFE08A; left: -90px; bottom: 60px; opacity: .8; }
+  .hero .wrap { position: relative; text-align: center; padding-block: 5rem 3rem; }
+  .hero h1 { font-size: clamp(3rem, 8vw, 6rem); max-width: 14ch; margin: 1.3rem auto 0; }
+  .hero h1 mark { background: var(--yellow); color: var(--ink); padding: 0 .18em; border-radius: .22em; display: inline-block; }
+  .hero .lead { margin: 1.6rem auto 0; max-width: 46ch; font-size: 1.25rem; color: #6A5A2C; }
+  .hero .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.2rem; }
+  .hero .note { margin-top: 1.2rem; font-size: .92rem; color: var(--muted); }
+  .app { position: relative; z-index: 2; max-width: 1000px; margin: 3.5rem auto 0; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+  .win { background: var(--white); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--soft); overflow: hidden; text-align: left; }
+  .win-bar { display: flex; align-items: center; gap: .5rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--yellow-soft); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); } .dot:nth-child(1) { background: var(--coral); } .dot:nth-child(2) { background: var(--yellow); } .dot:nth-child(3) { background: var(--mint); }
+  .win-bar b { margin-left: .8rem; font: 700 .9rem var(--body); }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.2rem; background: var(--sky-2); }
+  .col h4 { margin: 0 0 .7rem; font: 700 .8rem var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; justify-content: space-between; }
+  .tcard { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: .85rem .9rem; margin-bottom: .7rem; box-shadow: 0 2px 0 var(--line); }
+  .tcard p { font: 600 .92rem/1.3 var(--body); }
+  .tcard .row { display: flex; align-items: center; justify-content: space-between; margin-top: .7rem; }
+  .tag { font: 700 .68rem var(--body); letter-spacing: .05em; text-transform: uppercase; padding: .22rem .55rem; border-radius: 999px; color: var(--ink); }
+  .tag.c { background: #FBD9C8; } .tag.m { background: #DDEBD0; } .tag.l { background: #F3E4B5; } .tag.y { background: var(--yellow-soft); } .tag.b { background: var(--sky); }
+  .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 .68rem var(--body); color: var(--ink); border: 2px solid var(--white); margin-left: -6px; }
+  .avs { display: flex; padding-left: 6px; }
+  .bar { height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: .65rem; } .bar i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+  .chip { position: absolute; z-index: 3; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: .7rem 1rem; box-shadow: 0 12px 30px rgba(150,105,0,.16); font: 700 .85rem var(--body); display: flex; align-items: center; gap: .6rem; }
+  .chip .ok { width: 24px; height: 24px; border-radius: 50%; background: var(--mint); border: 1px solid var(--line); display: grid; place-items: center; font-size: .8rem; }
+  .chip.a { left: 2%; top: -24px; } .chip.b { right: 2%; bottom: 30px; background: var(--yellow); }
+
+  .logos { text-align: center; padding-block: 3.5rem 1rem !important; }
+  .logos small { display: block; color: var(--muted); font-weight: 600; margin-bottom: 1.4rem; }
+  .logos div { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; font: 600 1.5rem var(--head); color: #C2AE6D; letter-spacing: -0.03em; }
+
+  .sec-head { max-width: 640px; margin-bottom: 3rem; } .sec-head p { margin-top: 1rem; color: var(--muted); font-size: 1.15rem; }
+  .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .bcard { border-radius: var(--r); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; overflow: hidden; border: 1px solid var(--line); text-decoration: none; transition: transform .2s; min-width: 0; }
+  .bcard:hover { transform: translateY(-6px); box-shadow: var(--soft); }
+  .bcard h3 { font-size: 1.9rem; } .bcard p { max-width: 36ch; }
+  .bcard.y { background: var(--yellow); } .bcard.s { background: var(--sky); } .bcard.m { background: #DCEBCB; } .bcard.c { background: #FBD3BE; }
+  .viz { margin-top: auto; padding-top: 1rem; }
+
+  .stats { background: var(--yellow); color: var(--ink); position: relative; overflow: hidden; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-block: 4rem; position: relative; }
+  .stats b { display: block; font: 600 clamp(2.6rem, 5vw, 4rem)/1 var(--head); color: var(--ink); letter-spacing: -0.03em; }
+  .stats span { display: block; margin-top: .6rem; color: #6B5614; max-width: 20ch; }
+
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 1.2rem; display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; min-width: 0; }
+  .mono { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 600 1.3rem var(--head); border: 1px solid var(--line); }
+  .tile b { font: 700 1rem var(--body); } .tile small { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+
+  .story-hl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+  .quote-card { background: var(--ink); color: var(--white); border-radius: var(--r); padding: clamp(1.8rem, 4vw, 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; position: relative; overflow: hidden; }
+  .quote-card .pill { align-self: flex-start; }
+  .quote-card blockquote { margin: 0; font: 700 clamp(1.5rem, 2.8vw, 2.1rem)/1.2 var(--head); letter-spacing: -0.02em; }
+  .quote-card cite { font-style: normal; color: #E7D9A8; font-size: .95rem; }
+  .big-stat { background: var(--yellow); border: 1px solid var(--line); border-radius: var(--r); padding: 2.4rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; text-decoration: none; }
+  .big-stat b { font: 600 clamp(4rem, 8vw, 6.5rem)/.9 var(--head); letter-spacing: -0.04em; }
+
+  .cta { background: var(--yellow); border-block: 1px solid var(--line); }
+  .cta .wrap { padding-block: 4.5rem; text-align: center; }
+  .cta h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 16ch; margin: 0 auto; }
+  .cta form { margin: 2rem auto 0; display: flex; gap: .8rem; max-width: 520px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .5rem; box-shadow: var(--soft); }
+  .cta input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 1rem var(--body); padding: .6rem 1rem; color: var(--ink); } .cta input:focus { outline: none; }
+  .cta small { display: block; margin-top: 1.2rem; font-weight: 500; }
+
+  footer { background: var(--ink); color: #E7D9A8; }
+  footer .wrap { padding-block: 3.5rem 2.2rem; }
+  .fgrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2.5rem; }
+  footer .brand { color: var(--white); }
+  footer h4 { margin: 0 0 1rem; font: 700 .78rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+  footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-size: .95rem; } footer a { text-decoration: none; } footer a:hover { color: var(--white); text-decoration: underline; }
+  .fine { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #5A4A22; font-size: .85rem; }
+
+  /* Inner pages */
+  .pg-hero { background: linear-gradient(180deg, var(--sky), var(--sky-2)); position: relative; overflow: hidden; }
+  .pg-hero .blob { width: 320px; height: 320px; background: var(--yellow); opacity: .55; right: -80px; top: -110px; }
+  .pg-hero .wrap { position: relative; padding-block: 4.5rem 4.5rem; }
+  .pg-hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); max-width: 16ch; margin-top: 1rem; } .pg-hero .lead { margin-top: 1.2rem; max-width: 50ch; font-size: 1.2rem; color: #6A5A2C; }
+  .crumbs { font: 600 .85rem var(--body); color: var(--muted); } .crumbs a { color: var(--link); text-decoration: none; }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-block: 3.5rem; }
+  .feat:nth-child(even) .txt { order: 2; }
+  .feat h2 { font-size: clamp(2rem, 4vw, 3rem); } .feat p { margin-top: 1rem; color: var(--muted); font-size: 1.1rem; max-width: 40ch; }
+  .feat ul { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; font-weight: 600; } .feat li::before { content: "\2713"; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); margin-right: .7rem; font-size: .8rem; border: 1px solid var(--line); }
+  .stage { border-radius: var(--r); padding: 2rem; border: 1px solid var(--line); min-width: 0; } .stage.y { background: var(--yellow); } .stage.s { background: var(--sky); } .stage.m { background: #DCEBCB; } .stage.c { background: #FBD3BE; } .stage.l { background: #F5E7B8; }
+  .gantt { display: grid; gap: .6rem; } .gantt .r { display: grid; grid-template-columns: 90px 1fr; gap: .8rem; align-items: center; font: 600 .85rem var(--body); } .gantt .track { background: rgba(255, 255, 255, .6); border-radius: 99px; height: 26px; position: relative; } .gantt .track i { position: absolute; top: 3px; bottom: 3px; border-radius: 99px; border: 1px solid var(--line); }
+  .wl { display: grid; gap: .9rem; } .wl .r { display: grid; grid-template-columns: 70px 1fr 44px; gap: .8rem; align-items: center; font: 600 .85rem var(--body); } .wl .tr { height: 18px; background: rgba(255, 255, 255, .7); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); } .wl i { display: block; height: 100%; }
+  .rule { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: .8rem; font-weight: 600; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; } .rule b { background: var(--yellow); border-radius: 8px; padding: .15rem .6rem; }
+  .chart { display: flex; align-items: flex-end; gap: .7rem; height: 180px; } .chart i { flex: 1; border-radius: 10px 10px 0 0; border: 1px solid var(--line); background: var(--blue); }
+  .list { background: var(--white); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; } .list .r { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); font: 600 .9rem var(--body); align-items: center; } .list .r:last-child { border: 0; } .list .h { background: var(--yellow-soft); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; } .chips button { font: 700 .88rem var(--body); padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); cursor: pointer; } .chips button[aria-pressed=true] { background: var(--ink); color: var(--white); }
+  .tiles.big { grid-template-columns: repeat(4, 1fr); } .tiles.big .tile { padding: 1.5rem; }
+
+  .toggle { display: inline-flex; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .3rem; margin-top: 2rem; } .toggle button { border: 0; background: none; font: 700 .92rem var(--body); padding: .6rem 1.3rem; border-radius: 999px; cursor: pointer; color: var(--ink); } .toggle button[aria-pressed=true] { background: var(--ink); color: var(--white); } .toggle em { font-style: normal; background: var(--mint); border-radius: 99px; padding: .1rem .5rem; font-size: .75rem; margin-left: .4rem; color: var(--ink); }
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; align-items: stretch; }
+  .plan { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 1.8rem; display: flex; flex-direction: column; gap: 1rem; position: relative; min-width: 0; }
+  .plan.pop { background: var(--yellow); box-shadow: var(--soft); transform: translateY(-8px); } .plan .badge { position: absolute; top: -14px; right: 1.2rem; background: var(--ink); color: var(--white); font: 700 .72rem var(--body); letter-spacing: .06em; text-transform: uppercase; padding: .35rem .8rem; border-radius: 999px; }
+  .plan h3 { font-size: 1.6rem; } .plan .desc { color: var(--muted); font-size: .95rem; min-height: 3em; } .plan.pop .desc { color: #5C4C16; }
+  .price { font: 600 3.2rem/1 var(--head); letter-spacing: -0.04em; } .price small { font: 500 .88rem var(--body); letter-spacing: 0; color: var(--muted); display: block; margin-top: .4rem; } .plan.pop .price small { color: #5C4C16; }
+  .plan ul { list-style: none; margin: .4rem 0 auto; padding: 0; display: grid; gap: .6rem; font-size: .95rem; } .plan li::before { content: "\2713"; font-weight: 800; margin-right: .6rem; color: var(--link); } .plan.pop li::before { color: var(--ink); }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); } table { width: 100%; border-collapse: collapse; min-width: 640px; } th, td { padding: 1rem 1.2rem; text-align: center; border-bottom: 1px solid var(--line); font-size: .95rem; } th:first-child, td:first-child { text-align: left; font-weight: 600; } thead th { background: var(--yellow-soft); font: 600 1rem var(--head); } tr:last-child td { border: 0; } .ck { color: var(--link); font-weight: 800; } .nk { color: #B8C2D8; }
+  .faq { max-width: 820px; } .faq details { border-bottom: 1px solid var(--line); } .faq summary { cursor: pointer; list-style: none; padding: 1.4rem 0; font: 700 1.25rem var(--head); display: flex; justify-content: space-between; gap: 1rem; letter-spacing: -0.01em; } .faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; font: 700 1.8rem/1 var(--body); color: var(--link); } .faq details[open] summary::after { content: "\2212"; } .faq p { padding: 0 2rem 1.4rem 0; color: var(--muted); }
+
+  .scards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .scard { border: 1px solid var(--line); border-radius: var(--r); padding: 2rem; text-decoration: none; display: flex; flex-direction: column; gap: 1.2rem; transition: transform .2s; min-height: 340px; justify-content: space-between; } .scard:hover { transform: translateY(-6px); box-shadow: var(--soft); }
+  .scard .m { font: 600 4.4rem/.9 var(--head); letter-spacing: -0.04em; } .scard h3 { font-size: 1.7rem; } .scard p { opacity: .85; font-size: .98rem; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } .three > div { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 1.8rem; } .three h3 { font-size: 1.5rem; margin-bottom: .7rem; } .three p { color: var(--muted); }
+  .form { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.4rem, 4vw, 2.6rem); box-shadow: var(--soft); display: grid; gap: 1.2rem; max-width: 640px; }
+  label { display: block; font: 700 .8rem var(--body); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .45rem; }
+  input.f, select.f { width: 100%; font: 500 1rem var(--body); color: var(--ink); background: var(--sky-2); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; } input.f:focus, select.f:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hp { position: absolute; left: -9999px; } .err { color: #C0301F; font-weight: 700; }
+  section[id] { scroll-margin-top: 80px; }
+  [data-reveal] { transition: opacity .6s ease, transform .6s ease; } [data-reveal].pre { opacity: .2; transform: translateY(18px); } [data-reveal].pre.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .wrap { padding-block: 4rem; }
+    .burger { display: block; } .nav-r .login { display: none; }
+    .links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); flex-direction: column; gap: 0; margin: 0; padding: .5rem max(20px, env(safe-area-inset-left, 0px)) 1rem; border-bottom: 1px solid var(--line); }
+    header.nav.open .links { display: flex; } .links a { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .nav-in { gap: .8rem; } .brand { font-size: 1.4rem; }
+    .hero .wrap { padding-block: 3.5rem 2rem; } .hero .blob.y { width: 300px; height: 300px; right: -120px; top: -80px; } .hero .blob.c { display: none; }
+    .board { grid-template-columns: 1fr; } .col:nth-child(n+2) { display: none; }
+    .chip.a { left: 8px; top: -20px; } .chip.b { right: 8px; bottom: 14px; }
+    .bento, .story-hl, .scards, .three { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .tiles { grid-template-columns: repeat(2, 1fr); } .tiles.big { grid-template-columns: repeat(2, 1fr); }
+    .feat { grid-template-columns: 1fr; gap: 2rem; } .feat:nth-child(even) .txt { order: 0; }
+    .plans { grid-template-columns: 1fr; } .plan.pop { transform: none; }
+    .fgrid { grid-template-columns: 1fr 1fr; } .fgrid > :first-child { grid-column: 1 / -1; }
+    .cta form { flex-direction: column; border-radius: 26px; } .cta form .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } [data-reveal], .btn, .bcard, .scard { transition: none; } [data-reveal].pre { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="logo" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="11" fill="#F7C948" stroke="#14213D" stroke-width="3"/><path d="M11 21l6 6 12-13" fill="none" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#" aria-label="Taskwell, home"><svg aria-hidden="true"><use href="#logo"/></svg>Taskwell</a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a><a href="#integrations">Integrations</a><a href="#pricing">Pricing</a><a href="#stories">Customer stories</a>
+    </nav>
+    <div class="nav-r"><a class="login" href="#start">Log in</a><a class="btn yellow sm" href="#start">Start free</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+  </div>
+</header>
+
+<main id="top">
+<div id="home">
+  <section class="hero">
+    <span class="blob y"></span><span class="blob c"></span>
+    <div class="wrap">
+      <span class="pill">Project management, made friendly</span>
+      <h1>Work that actually <mark>gets done.</mark></h1>
+      <p class="lead">Taskwell brings your tasks, timelines and teammates into one calm place. Plan it in minutes. Finish it without the chasing.</p>
+      <div class="hero-cta"><a class="btn blue" href="#start">Start free</a><a class="btn ghost" href="#features">See how it works</a></div>
+      <p class="note">Free for teams up to 10. No credit card.</p>
+    </div>
+    <div class="app">
+      <div class="chip a"><span class="ok">&#10003;</span> Maya finished &ldquo;Launch page&rdquo;</div>
+      <div class="win">
+        <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>Spring launch &middot; Board</b></div>
+        <div class="board" id="heroBoard"></div>
+      </div>
+      <div class="chip b">Sprint 12 is 80% done</div>
+    </div>
+  </section>
+
+  <div class="wrap logos" data-reveal><small>Loved by teams at</small><div><span>Tidepool</span><span>Greenleaf</span><span>Northline</span><span>Brightloom</span><span>Pollen&amp;Co</span></div></div>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="pill">Everything in one place</span><h2 class="big" style="margin-top:1rem">Plan, track and ship without the mess</h2><p>One tool replaces the spreadsheet, the sticky notes and the five chat threads.</p></div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <section class="stats"><div class="wrap">
+    <div data-reveal><b>3 hrs</b><span>saved per person every week</span></div>
+    <div data-reveal><b>92%</b><span>of teams hit their deadlines</span></div>
+    <div data-reveal><b>10 min</b><span>to set up your first project</span></div>
+    <div data-reveal><b>4.8</b><span>average rating from teams</span></div>
+  </div></section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="pill">Integrations</span><h2 class="big" style="margin-top:1rem">Plays nicely with your tools</h2><p>Connect the apps your team already uses in a couple of clicks.</p></div>
+      <div class="tiles" id="homeTiles" data-reveal></div>
+      <p style="margin-top:2rem"><a class="link" href="#integrations">See all integrations</a></p>
+    </div>
+  </section>
+
+  <section style="background:var(--yellow-soft)">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="pill" style="background:var(--white)">Customer stories</span><h2 class="big" style="margin-top:1rem">Teams that finally feel in control</h2></div>
+      <div class="story-hl" data-reveal>
+        <div class="quote-card"><span class="pill">Tidepool Studio</span><blockquote>&ldquo;We stopped asking what everyone was working on. We just open Taskwell.&rdquo;</blockquote><cite>Ines Calder, Head of Operations (sample story)</cite></div>
+        <a class="big-stat" href="#c-tidepool"><b>41%</b><div><p style="font-weight:700;font-size:1.2rem;line-height:1.3">fewer missed deadlines in the first quarter</p><p style="margin-top:1rem"><span class="link">Read the story</span></p></div></a>
+      </div>
+      <p style="margin-top:2rem"><a class="link" href="#stories">More customer stories</a></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Get your team in sync today</h2>
+      <form id="ctaForm"><input type="email" id="ctaEmail" placeholder="Your work email" aria-label="Work email" required><button class="btn" type="submit">Start free</button></form>
+      <small>Free for teams up to 10. Set up in 10 minutes.</small>
+    </div>
+  </section>
+</div>
+<div id="page" hidden></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>Taskwell</a><p style="margin-top:1rem;max-width:30ch;font-size:.95rem">Project management that feels as good as finishing the work.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h4>Customers</h4><ul><li><a href="#stories">All stories</a></li><li><a href="#c-tidepool">Tidepool Studio</a></li><li><a href="#c-greenleaf">Greenleaf Foods</a></li></ul></div>
+    <div><h4>Get started</h4><ul><li><a href="#start">Start free</a></li><li><a href="#start">Talk to sales</a></li></ul></div>
+  </div>
+  <div class="fine">&copy; 2026 Taskwell. A fictional project by Aliza Munir.</div>
+</div></footer>
+
+<script>
+  (function () {
+    // Paste your form service URL here (for example https://formspree.io/f/abcdxyz). Until then the form only shows the thank you message.
+    var FORM_ENDPOINT = "";
+    var $ = function (s) { return document.querySelector(s); };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- Mini UI pieces ----------
+    function avs(list) { var c = { M: '#F7C948', J: '#E9D8A6', S: '#B5D3A8', A: '#F4A58A', D: '#FFF1B8' }; return '<span class="avs">' + list.split('').map(function (x) { return '<span class="av" style="background:' + c[x] + '">' + x + '</span>'; }).join('') + '</span>'; }
+    function tc(t, tag, cls, who, prog) { return '<div class="tcard"><p>' + t + '</p>' + (prog ? '<div class="bar"><i style="width:' + prog + '%"></i></div>' : '') + '<div class="row"><span class="tag ' + cls + '">' + tag + '</span>' + avs(who) + '</div></div>'; }
+    function board() {
+      return '<div class="col"><h4>To do <span>3</span></h4>' + tc('Write launch email', 'Marketing', 'c', 'MJ') + tc('Plan press list', 'PR', 'l', 'S') + tc('Update pricing page', 'Web', 'b', 'A') + '</div>' +
+        '<div class="col"><h4>In progress <span>2</span></h4>' + tc('Design onboarding flow', 'Design', 'y', 'JS', 65) + tc('Set up analytics', 'Data', 'm', 'D', 30) + '</div>' +
+        '<div class="col"><h4>Done <span>3</span></h4>' + tc('Launch page', 'Web', 'b', 'M') + tc('Brand colors', 'Design', 'y', 'J') + tc('Kickoff call', 'Team', 'm', 'MS') + '</div>';
+    }
+    var vizGantt = '<div class="gantt"><div class="r">Research<div class="track"><i style="left:0;width:38%;background:#F7C948"></i></div></div><div class="r">Design<div class="track"><i style="left:25%;width:42%;background:#E9D8A6"></i></div></div><div class="r">Build<div class="track"><i style="left:48%;width:40%;background:#B5D3A8"></i></div></div><div class="r">Launch<div class="track"><i style="left:80%;width:18%;background:#F4A58A"></i></div></div></div>';
+    var vizWork = '<div class="wl"><div class="r">Maya<div class="tr"><i style="width:70%;background:#B5D3A8"></i></div>70%</div><div class="r">Jon<div class="tr"><i style="width:96%;background:#F4A58A"></i></div>96%</div><div class="r">Sana<div class="tr"><i style="width:45%;background:#F7C948"></i></div>45%</div><div class="r">Dev<div class="tr"><i style="width:82%;background:#E9D8A6"></i></div>82%</div></div>';
+    var vizRules = '<div class="rule">When status is <b>Done</b> &rarr; notify <b>#launch</b></div><div class="rule">When due date is <b>tomorrow</b> &rarr; ping the <b>assignee</b></div><div class="rule">When a task is <b>blocked</b> &rarr; tell the <b>manager</b></div>';
+    var vizChart = '<div class="chart"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:80%;background:#F7C948"></i><i style="height:92%;background:#F7C948"></i></div>';
+    var vizList = '<div class="list"><div class="r h"><span>Task</span><span>Owner</span><span>Due</span></div><div class="r"><span>Write launch email</span><span>' + avs('MJ') + '</span><span>Fri</span></div><div class="r"><span>Plan press list</span><span>' + avs('S') + '</span><span>Mon</span></div><div class="r"><span>Update pricing page</span><span>' + avs('A') + '</span><span>Tue</span></div><div class="r"><span>Set up analytics</span><span>' + avs('D') + '</span><span>Wed</span></div></div>';
+
+    var FEATS = [
+      { id: 'boards', t: 'Boards that move', c: 'y', p: 'Drag work across columns and see the whole project at a glance. Every card holds the notes, files and chat.', b: ['Drag and drop in seconds', 'Custom columns and tags', 'Comments and files on every card'], v: '<div class="board" style="background:none;padding:0;grid-template-columns:1fr 1fr">' + board().split('<div class="col">').slice(1, 3).map(function (x) { return '<div class="col">' + x; }).join('') + '</div>' },
+      { id: 'list', t: 'Lists and tables for the detail people', c: 's', p: 'Prefer rows to cards? Switch views any time. Same work, different angle.', b: ['Sort, filter and group', 'Bulk edit in one go', 'Save views for your team'], v: vizList },
+      { id: 'timeline', t: 'Timelines you can trust', c: 'l', p: 'Drag a date and everything that depends on it moves too. No more redrawing the plan every Monday.', b: ['Dependencies that update themselves', 'Milestones and deadlines', 'Share a read-only link'], v: vizGantt },
+      { id: 'workload', t: 'Workload that stays fair', c: 'm', p: 'See who is stretched and who has room before anyone burns out.', b: ['Capacity by person and week', 'Reassign with one drag', 'Heads up on overload'], v: vizWork },
+      { id: 'auto', t: 'Automations that save a click', c: 'c', p: 'Teach Taskwell the boring parts. It handles the reminders, the handoffs and the status updates.', b: ['Build rules in plain words', 'Ready made templates', 'Works with your chat app'], v: vizRules },
+      { id: 'reports', t: 'Reports without the spreadsheet', c: 'y', p: 'See how the team is doing in a few clicks. Share a clean summary with the people who ask.', b: ['Progress and velocity charts', 'Scheduled weekly summaries', 'Export to PDF or CSV'], v: vizChart }
+    ];
+
+    $('#heroBoard').innerHTML = board();
+    $('#bento').innerHTML = [['y', 'Boards', 'Drag work across columns. See the whole project at a glance.', vizList.replace('list"', 'list" style="box-shadow:none"'), 'features'], ['s', 'Timeline', 'Plan the dates once. Dependencies keep them honest.', vizGantt, 'features'], ['m', 'Workload', 'Share the load fairly before anyone burns out.', vizWork, 'features'], ['c', 'Automations', 'Let Taskwell handle the reminders and handoffs.', vizRules, 'features']].map(function (x) { return '<a class="bcard ' + x[0] + '" href="#' + x[4] + '" data-reveal><h3>' + x[1] + '</h3><p>' + x[2] + '</p><div class="viz">' + x[3] + '</div></a>'; }).join('');
+
+    var INTS = [['Slack', 'S', '#F3E4B5', 'Chat', 'Get task updates in your channels.'], ['Google Calendar', 'G', '#FFF1B8', 'Calendar', 'See due dates next to your meetings.'], ['GitHub', 'GH', '#F0E3B5', 'Dev', 'Link pull requests to tasks.'], ['Figma', 'F', '#FBD9C8', 'Design', 'Attach live designs to cards.'], ['Notion', 'N', '#F3F0E8', 'Docs', 'Embed docs and wikis in a task.'], ['Zoom', 'Z', '#FFF1B8', 'Calendar', 'Start a call from any task.'], ['Gmail', 'M', '#FBD9C8', 'Chat', 'Turn emails into tasks.'], ['Google Drive', 'D', '#FFF4C4', 'Docs', 'Attach files without leaving.'], ['Jira', 'J', '#FFF1B8', 'Dev', 'Sync issues both ways.'], ['Zapier', 'Zp', '#FFE0C2', 'Automation', 'Connect thousands of other apps.'], ['Dropbox', 'Db', '#FFF1B8', 'Docs', 'Pull in files from your folders.'], ['Teams', 'T', '#F3E4B5', 'Chat', 'Updates inside your team chat.'], ['Sketch', 'Sk', '#FFF4C4', 'Design', 'Share design files with the team.'], ['GitLab', 'GL', '#FBD9C8', 'Dev', 'Connect merge requests to tasks.'], ['Outlook', 'O', '#FFF1B8', 'Calendar', 'Sync your calendar in two clicks.'], ['Make', 'Mk', '#F3E4B5', 'Automation', 'Build flows with no code.']];
+    function tile(i) { return '<div class="tile"><span class="mono" style="background:' + i[2] + '">' + i[1] + '</span><b>' + i[0] + '</b><small>' + i[4] + '</small></div>'; }
+    $('#homeTiles').innerHTML = [0, 1, 2, 3, 4, 5].map(function (n) { return tile(INTS[n]); }).join('');
+
+    var STORIES = {
+      tidepool: { n: 'Tidepool Studio', kind: 'Design agency', cls: 'y', m: '41%', ml: 'fewer missed deadlines in the first quarter', q: 'We stopped asking what everyone was working on. We just open Taskwell.', who: 'Ines Calder, Head of Operations', ch: 'Tidepool ran 30 client projects across spreadsheets, chat threads and sticky notes. Deadlines slipped and nobody knew why.', sol: 'They moved every project into Taskwell boards, added timelines for client work and set up automations for review handoffs.', res: [['41%', 'fewer missed deadlines'], ['5 hrs', 'saved in weekly status meetings'], ['2 weeks', 'to move the whole studio']] },
+      greenleaf: { n: 'Greenleaf Foods', kind: 'Food and beverage', cls: 'm', m: '3x', ml: 'faster product launches', q: 'Launching a new flavor used to take a month of emails. Now it takes a week.', who: 'Tomas Reyes, Product Lead', ch: 'New flavor launches touched six teams, and every handoff lived in someone’s inbox.', sol: 'Greenleaf built one launch template with Taskwell automations that notify each team at the right moment.', res: [['3x', 'faster launches'], ['0', 'lost handoffs last quarter'], ['1', 'template for every launch']] },
+      northline: { n: 'Northline Logistics', kind: 'Operations', cls: 'c', m: '22%', ml: 'more work finished each sprint', q: 'Workload view showed us who was drowning. We fixed it in an afternoon.', who: 'Priya Nair, Operations Manager', ch: 'A few people carried too much of the load while others had room. Burnout was rising.', sol: 'Northline used Taskwell workload views to rebalance assignments and set weekly capacity limits.', res: [['22%', 'more work finished per sprint'], ['30%', 'drop in overtime'], ['4 days', 'to rebalance the team']] }
+    };
+    var SK = Object.keys(STORIES);
+
+    // ---------- Inner pages ----------
+    var CTA = '<section class="cta"><div class="wrap"><h2>Ready to get well organized?</h2><p style="margin-top:1.6rem"><a class="btn" href="#start">Start free</a></p></div></section>';
+    function hero(crumb, pill, h1, lead) { return '<section class="pg-hero"><span class="blob"></span><div class="wrap"><div class="crumbs"><a href="#">Home</a> / ' + crumb + '</div><span class="pill" style="margin-top:1.4rem">' + pill + '</span><h1>' + h1 + '</h1>' + (lead ? '<p class="lead">' + lead + '</p>' : '') + '</div></section>'; }
+
+    function pgFeatures() { return { title: 'Features', html: hero('Features', 'Product features', 'Everything your team needs', 'Boards, timelines, workload and automations, all in one calm place.') +
+      '<div class="wrap" style="padding-block:2rem 3rem">' + FEATS.map(function (f) { return '<section class="feat" id="f-' + f.id + '"><div class="txt"><h2>' + f.t + '</h2><p>' + f.p + '</p><ul>' + f.b.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div><div class="stage ' + f.c + '">' + f.v + '</div></section>'; }).join('') + '</div>' + CTA }; }
+
+    function pgInts() { return { title: 'Integrations', html: hero('Integrations', 'Integrations', 'Connect the tools you love', 'Taskwell works with the apps your team already uses.') +
+      '<section><div class="wrap"><div class="chips" id="chips"></div><div class="tiles big" id="tiles"></div><div class="three" style="margin-top:3rem"><div><h3>No code</h3><p>Connect in two clicks. No developer needed.</p></div><div><h3>Two way sync</h3><p>Change it in one place and it updates in the other.</p></div><div><h3>Missing one?</h3><p>Tell us what you need and we will add it to the list.</p></div></div></div></section>' + CTA,
+      after: function () {
+        var cats = ['All', 'Chat', 'Calendar', 'Dev', 'Design', 'Docs', 'Automation'], cur = 'All';
+        function draw() { $('#chips').innerHTML = cats.map(function (c) { return '<button type="button" aria-pressed="' + (c === cur) + '" data-c="' + c + '">' + c + '</button>'; }).join(''); $('#tiles').innerHTML = INTS.filter(function (i) { return cur === 'All' || i[3] === cur; }).map(tile).join(''); }
+        $('#chips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-c'); draw(); } }); draw();
+      } }; }
+
+    var PLANS = [['Free', 'For small teams getting started.', 0, 0, ['Up to 10 people', '3 boards', 'List and board views', 'Basic integrations'], 'Start free'], ['Pro', 'For growing teams that need more.', 8, 6, ['Unlimited boards', 'Timelines and dependencies', 'Automations', 'All integrations'], 'Try Pro free'], ['Business', 'For teams that run on deadlines.', 15, 12, ['Everything in Pro', 'Workload and reports', 'Guests and permissions', 'Priority support'], 'Try Business free'], ['Enterprise', 'For large companies with big needs.', null, null, ['Everything in Business', 'Single sign-on', 'Custom security review', 'Dedicated success manager'], 'Talk to sales']];
+    var FAQ = [['Is the free plan really free?', 'Yes. Teams of up to 10 can use Taskwell free for as long as they like. No card needed.'], ['Can I switch plans later?', 'Any time. Upgrade or downgrade and we will adjust your bill on the next cycle.'], ['What counts as a person?', 'Anyone who can create or edit tasks. Guests who only comment are free.'], ['Do you offer discounts?', 'Annual billing saves 25 percent. Schools and non-profits get 50 percent off.'], ['How do I move over from another tool?', 'Import from a spreadsheet or another app in a few clicks. We will help you for free.'], ['Is my data safe?', 'Your data is encrypted in transit and at rest, and you can export it at any time.']];
+    function pgPricing() { return { title: 'Pricing', html: hero('Pricing', 'Pricing', 'Simple plans for every team', 'Start free. Upgrade when you are ready. Cancel any time.') +
+      '<section><div class="wrap" style="padding-top:0"><div style="text-align:center;margin-top:-1rem"><div class="toggle" id="tg"><button type="button" aria-pressed="false" data-b="m">Monthly</button><button type="button" aria-pressed="true" data-b="y">Yearly <em>Save 25%</em></button></div></div><div class="plans" id="plans" style="margin-top:3rem"></div></div></section>' +
+      '<section style="background:var(--yellow-soft)"><div class="wrap"><h2 class="big" style="margin-bottom:2.2rem">Compare plans</h2><div class="tbl-wrap"><table><thead><tr><th></th><th>Free</th><th>Pro</th><th>Business</th><th>Enterprise</th></tr></thead><tbody>' +
+      [['Team size', '10', 'Unlimited', 'Unlimited', 'Unlimited'], ['Boards', '3', 'Unlimited', 'Unlimited', 'Unlimited'], ['Timelines', 0, 1, 1, 1], ['Automations', 0, 1, 1, 1], ['Workload view', 0, 0, 1, 1], ['Reports', 0, 0, 1, 1], ['Single sign-on', 0, 0, 0, 1], ['Support', 'Help center', 'Email', 'Priority', 'Dedicated']].map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<td>' + c + '</td>' : '<td>' + (c === 1 ? '<span class="ck">&#10003;</span>' : c === 0 ? '<span class="nk">&ndash;</span>' : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div></section>' +
+      '<section><div class="wrap"><h2 class="big" style="margin-bottom:2rem">Questions, answered</h2><div class="faq">' + FAQ.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') + '</div></div></section>' + CTA,
+      after: function () {
+        var yearly = true;
+        function draw() {
+          $('#tg').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-b') === 'y') === yearly)); });
+          $('#plans').innerHTML = PLANS.map(function (p, i) { var pr = p[2] === null ? 'Custom' : '$' + (yearly ? p[3] : p[2]); return '<div class="plan' + (i === 1 ? ' pop' : '') + '">' + (i === 1 ? '<span class="badge">Most popular</span>' : '') + '<h3>' + p[0] + '</h3><p class="desc">' + p[1] + '</p><div class="price">' + pr + '<small>' + (p[2] === null ? 'Let’s talk' : p[2] === 0 ? 'Free forever' : 'per person / month' + (yearly ? ', billed yearly' : '')) + '</small></div><ul>' + p[4].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><a class="btn ' + (i === 1 ? '' : 'ghost') + '" href="#start">' + p[5] + '</a></div>'; }).join('');
+        }
+        $('#tg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { yearly = b.getAttribute('data-b') === 'y'; draw(); } }); draw();
+      } }; }
+
+    function pgStories() { return { title: 'Customer stories', html: hero('Customer stories', 'Customer stories', 'Real teams. Calmer work.', 'See how teams use Taskwell to finish more with less chasing. (Sample stories for a concept project.)') +
+      '<section><div class="wrap"><div class="scards">' + SK.map(function (k) { var s = STORIES[k]; var bg = { y: 'var(--yellow)', m: '#DCEBCB', c: '#FBD3BE' }[s.cls]; return '<a class="scard" href="#c-' + k + '" style="background:' + bg + '"><div><span class="pill" style="background:var(--white)">' + s.kind + '</span></div><div><div class="m">' + s.m + '</div><p style="font-weight:700;margin-top:.6rem">' + s.ml + '</p></div><div><h3>' + s.n + '</h3><p style="margin-top:.4rem">&ldquo;' + s.q + '&rdquo;</p></div></a>'; }).join('') + '</div></div></section>' + CTA }; }
+
+    function pgStory(k) {
+      var s = STORIES[k], bg = { y: 'var(--yellow)', m: '#DCEBCB', c: '#FBD3BE' }[s.cls];
+      return { title: s.n, html: hero('<a href="#stories">Customer stories</a> / ' + s.n, s.kind, 'How ' + s.n + ' got ' + s.m + ' ' + s.ml, '') +
+        '<section><div class="wrap" style="padding-bottom:2rem"><div class="three">' + s.res.map(function (r) { return '<div style="background:' + bg + '"><h3 style="font-size:3.2rem">' + r[0] + '</h3><p style="color:var(--ink);font-weight:600">' + r[1] + '</p></div>'; }).join('') + '</div></div></section>' +
+        '<section><div class="wrap" style="padding-top:2rem;max-width:860px"><h2 style="font-size:2rem">The challenge</h2><p style="margin:.8rem 0 2.2rem;font-size:1.15rem;color:var(--muted)">' + s.ch + '</p><h2 style="font-size:2rem">What they did</h2><p style="margin:.8rem 0 2.2rem;font-size:1.15rem;color:var(--muted)">' + s.sol + '</p></div></section>' +
+        '<section><div class="wrap" style="padding-top:0"><div class="quote-card"><span class="pill">' + s.n + '</span><blockquote style="font-size:clamp(1.6rem,3.4vw,2.6rem)">&ldquo;' + s.q + '&rdquo;</blockquote><cite>' + s.who + ' (sample story)</cite></div></div></section>' +
+        '<section style="background:var(--yellow-soft)"><div class="wrap"><h2 class="big" style="margin-bottom:2rem">More stories</h2><div class="scards">' + SK.filter(function (x) { return x !== k; }).map(function (x) { var t = STORIES[x], b2 = { y: 'var(--yellow)', m: '#DCEBCB', c: '#FBD3BE' }[t.cls]; return '<a class="scard" style="background:' + b2 + ';min-height:240px" href="#c-' + x + '"><div class="m" style="font-size:3.4rem">' + t.m + '</div><div><h3>' + t.n + '</h3><p>' + t.ml + '</p></div></a>'; }).join('') + '</div></div></section>' + CTA };
+    }
+
+    function pgStart() { return { title: 'Start free', html: hero('Start free', 'Get started', 'Start free in 10 minutes', 'No credit card. Invite your team when you are ready.') +
+      '<section><div class="wrap" style="padding-top:2rem"><form class="form" id="sform" novalidate><div><label for="sn">Your name</label><input class="f" id="sn" name="name" autocomplete="name" required></div><div><label for="se">Work email</label><input class="f" id="se" name="email" type="email" autocomplete="email" required></div><div><label for="st">Team size</label><select class="f" id="st" name="team"><option>Just me</option><option>2 to 10</option><option>11 to 50</option><option>51 to 200</option><option>200+</option></select></div><div class="hp" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><p class="err" id="serr" role="alert" hidden>Please add your name and a valid email.</p><div><button class="btn blue" id="ssend" type="submit">Create my free workspace</button></div></form><div class="form" id="sdone" hidden tabindex="-1"><h2 style="font-size:2.2rem">You are in, <span id="swho"></span>!</h2><p style="color:var(--muted)">We sent a link to <b id="saddr"></b> to finish setting up your workspace.</p></div></div></section>',
+      after: function () { if (window.__email) { $('#se').value = window.__email; window.__email = ''; } bindForm(); } }; }
+
+    // ---------- Router ----------
+    var home = $('#home'), page = $('#page'), NAME = 'Taskwell';
+    function route() {
+      var h = decodeURIComponent((location.hash || '').slice(1)), pg = null, m;
+      if (h === 'features') pg = pgFeatures(); else if (h === 'integrations') pg = pgInts(); else if (h === 'pricing') pg = pgPricing(); else if (h === 'stories') pg = pgStories(); else if (h === 'start') pg = pgStart();
+      else if ((m = h.match(/^c-(.+)$/)) && STORIES[m[1]]) pg = pgStory(m[1]);
+      document.querySelectorAll('.links a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h || (h.indexOf('c-') === 0 && a.getAttribute('href') === '#stories')); });
+      if (pg) { page.innerHTML = pg.html; page.hidden = false; home.hidden = true; document.title = pg.title + ' | ' + NAME; window.scrollTo(0, 0); var h1 = page.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } if (pg.after) pg.after(); }
+      else { page.hidden = true; page.innerHTML = ''; home.hidden = false; document.title = NAME + ': project management'; window.scrollTo(0, 0); }
+    }
+    window.addEventListener('hashchange', route);
+
+    // ---------- Forms ----------
+    function bindForm() {
+      var f = $('#sform'), b = $('#ssend'), er = $('#serr');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!f.checkValidity()) { er.hidden = false; f.reportValidity(); return; }
+        er.hidden = true; b.disabled = true; b.textContent = 'Creating...';
+        var data = new FormData(f);
+        var go = FORM_ENDPOINT ? fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw 0; }) : Promise.resolve();
+        go.then(function () { $('#swho').textContent = (data.get('name') || '').toString().trim().split(/\s+/)[0] || 'friend'; $('#saddr').textContent = data.get('email'); f.hidden = true; var d = $('#sdone'); d.hidden = false; d.focus({ preventScroll: true }); })
+          .catch(function () { er.textContent = 'Something went wrong. Please try again.'; er.hidden = false; b.disabled = false; b.textContent = 'Create my free workspace'; });
+      });
+    }
+    $('#ctaForm').addEventListener('submit', function (e) { e.preventDefault(); window.__email = $('#ctaEmail').value; location.hash = 'start'; });
+    $('#burger').addEventListener('click', function () { var o = $('#nav').classList.toggle('open'); this.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href]') && $('#nav').classList.contains('open')) { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+    route();
+
+    // Scroll reveal
+    var items = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1 });
+      items.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); } });
+    }
+  })();
+</script>
+
+</body>
+</html>
